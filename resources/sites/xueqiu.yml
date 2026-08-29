@@ -1,0 +1,20 @@
+id: xueqiu
+description: Xueqiu discussion search.
+request: "https://xueqiu.com/query/v1/search/status.json?q={keyword}&count={limit}&page={page}&sort=time"
+referer: "https://xueqiu.com/k?q={keyword}"
+fetch: browser
+size: 20
+response:
+  kind: json
+  each: list
+  item:
+    title:
+      - title
+      - description
+    url:
+      - https://xueqiu.com{target}
+      - https://xueqiu.com/{user.id}/{id}
+    author: user.screen_name
+    snippet:
+      - description
+      - text

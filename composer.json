@@ -1,0 +1,62 @@
+{
+  "name": "switon/desk-investor",
+  "description": "Investment research agents and financial site search for Switon Framework",
+  "type": "library",
+  "keywords": [
+    "switon",
+    "desk",
+    "investor",
+    "agents",
+    "site-search"
+  ],
+  "homepage": "https://github.com/switon-php/desk-investor",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "switon",
+      "email": "admin@switon.dev"
+    }
+  ],
+  "support": {
+    "source": "https://github.com/switon-php/desk-investor",
+    "issues": "https://github.com/switon-php/desk-investor/issues"
+  },
+  "require": {
+    "php": ">=8.3",
+    "switon/desk": "^1.0",
+    "switon/cdp": "^1.0",
+    "switon/core": "^1.0",
+    "switon/search": "^1.0"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.0",
+    "switon/testing": "^1.0",
+    "phpstan/extension-installer": "^1.4"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Switon\\DeskInvestor\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/phpunit --configuration tests/phpunit.xml.dist --testsuite=all --display-deprecations --display-phpunit-notices"
+  },
+  "extra": {
+    "switon": {
+      "desks": [
+        "@switon/desk-investor/resources"
+      ]
+    },
+    "branch-alias": {
+      "dev-dev": "1.0.x-dev",
+      "dev-ai": "1.0.x-dev",
+      "dev-ai1": "1.0.x-dev"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "switon/composer-extra": true,
+      "phpstan/extension-installer": true
+    }
+  }
+}

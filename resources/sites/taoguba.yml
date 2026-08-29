@@ -1,0 +1,15 @@
+id: taoguba
+description: Taoguba topic search.
+request: "https://www.tgb.cn/search/getSearchTopicResult?pageNo={page}&searchDate=6&subject={keyword}&type=3"
+referer: "https://www.tgb.cn/search/search?searchContent={keyword}&type=0"
+fetch: browser
+size: 20
+jsonp: ""
+response:
+  kind: json
+  each: dto.topicAttr
+  item:
+    title: subject
+    url: https://www.tgb.cn/a/{newTopicID}
+    author: userName
+    snippet: body

@@ -1,0 +1,15 @@
+id: jisilu
+description: Jisilu community search.
+request: "https://www.jisilu.cn/search/ajax/search_result/search_type-all__q-{keyword}__page-{page}"
+referer: "https://www.jisilu.cn/search/?q={keyword}"
+fetch: browser
+size: 20
+response:
+  kind: html
+  each: .aw-item
+  item:
+    title: p.aw-title a
+    url: p.aw-title a@href
+    snippet:
+      - span.aw-search-result-detail
+      - p.aw-hide-text

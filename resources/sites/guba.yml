@@ -1,0 +1,18 @@
+id: guba
+description: East Money Guba post search.
+request: "https://search-api-web.eastmoney.com/search/jsonp?cb=cb&param=%7B%22uid%22%3A%22%22%2C%22keyword%22%3A%22{keyword}%22%2C%22type%22%3A%5B%22gubaArticleWebHome%22%5D%2C%22client%22%3A%22web%22%2C%22clientType%22%3A%22web%22%2C%22clientVersion%22%3A%22curr%22%2C%22param%22%3A%7B%22gubaArticleWebHome%22%3A%7B%22searchScope%22%3A%22default%22%2C%22sort%22%3A%22default%22%2C%22pageIndex%22%3A{page}%2C%22pageSize%22%3A{limit}%2C%22preTag%22%3A%22%22%2C%22postTag%22%3A%22%22%7D%7D%7D"
+fetch: browser
+size: 20
+jsonp: cb
+response:
+  kind: json
+  each: result.gubaArticleWebHome
+  item:
+    title: title
+    url:
+      value: url
+      https: true
+    board:
+      - shortName
+      - stockName
+    snippet: content
